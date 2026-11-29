@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tadazz": {
+      "type": "http",
+      "url": "https://tadazz.com/mcp"
+    }
+  }
+}

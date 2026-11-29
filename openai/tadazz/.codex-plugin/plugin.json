@@ -1,0 +1,32 @@
+{
+  "interface": {
+    "capabilities": [
+      "Interactive"
+    ],
+    "category": "Entertainment",
+    "defaultPrompt": "Create a five-question quiz draft in Tadazz and show its interactive preview.",
+    "developerName": "Goldy Sterling",
+    "displayName": "Tadazz Gameshow",
+    "longDescription": "Create and edit private quiz drafts in your Tadazz account from a conversation. Browse available templates and themes, review questions, make targeted edits, undo a supported edit, and preview the current revision when the selected content and host support it. Ask to save an exact revision as a new private game; saving does not overwrite an existing game. Preview interactions are demonstrations and do not start live rooms or cast real votes. Export and package-authoring availability depend on your account, content rights, and the running service. A Tadazz account and an authorized connection are required.",
+    "shortDescription": "Create interactive quiz shows",
+    "websiteURL": "https://tadazz.com/?view=integrations",
+    "supportURL": "https://tadazz.com/?view=support",
+    "privacyPolicyURL": "https://tadazz.com/?view=privacy",
+    "termsOfServiceURL": "https://tadazz.com/?view=terms",
+    "logo": "./assets/tadazz-directory-icon.png",
+    "composerIcon": "./assets/tadazz-directory-icon.png"
+  },
+  "name": "tadazz",
+  "version": "0.2.0",
+  "description": "Connect your Tadazz account to create, edit, preview, save, and export quiz drafts.",
+  "author": {
+    "name": "Goldy Sterling",
+    "email": "hello@tadazz.com",
+    "url": "https://tadazz.com"
+  },
+  "keywords": [],
+  "homepage": "https://tadazz.com",
+  "mcpServers": "./.mcp.json",
+  "repository": "https://github.com/davidpovarsky/tadazz-plugins",
+  "license": "SEE LICENSE IN LICENSE"
+}

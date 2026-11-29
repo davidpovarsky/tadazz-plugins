@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "hello@tadazz.com",
+    "name": "Goldy Sterling",
+    "url": "https://tadazz.com"
+  },
+  "description": "Connect your Tadazz account to create, edit, preview, save, and export quiz drafts.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Entertainment",
+        "defaultPrompt": "Create a five-question quiz draft in Tadazz and show its interactive preview.",
+        "developerName": "Goldy Sterling",
+        "displayName": "Tadazz Gameshow",
+        "longDescription": "Create and edit private quiz drafts in your Tadazz account from a conversation. Browse available templates and themes, review questions, make targeted edits, undo a supported edit, and preview the current revision when the selected content and host support it. Ask to save an exact revision as a new private game; saving does not overwrite an existing game. Preview interactions are demonstrations and do not start live rooms or cast real votes. Export and package-authoring availability depend on your account, content rights, and the running service. A Tadazz account and an authorized connection are required.",
+        "shortDescription": "Create interactive quiz shows",
+        "websiteURL": "https://tadazz.com/?view=integrations",
+        "supportURL": "https://tadazz.com/?view=support",
+        "privacyPolicyURL": "https://tadazz.com/?view=privacy",
+        "termsOfServiceURL": "https://tadazz.com/?view=terms",
+        "logo": "./assets/tadazz-directory-icon.png",
+        "composerIcon": "./assets/tadazz-directory-icon.png"
+      },
+      "review": {
+        "prompts": [
+          "Show me the Tadazz quiz templates and themes I can use for an adult general-knowledge quiz. Do not create a draft yet.",
+          "Create a private Tadazz draft called Directory Review Quiz with five original general-knowledge questions for adults. Give each question four answers and one correct answer, with 20 seconds to answer. Keep it as a draft for review.",
+          "Rename that draft to Review Night, then undo that title change. Leave the questions unchanged and keep it as a draft.",
+          "Preview the current version of that quiz so I can review its questions before saving it.",
+          "Save the exact version I just reviewed as a new private game in my Tadazz account."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Catalog discovery without a mutation. Use the dedicated reviewer account; no pre-existing draft is required.",
+              "prompt": "Show me the Tadazz quiz templates and themes I can use for an adult general-knowledge quiz. Do not create a draft yet.",
+              "tools_triggered": "list_game_templates, list_themes",
+              "expected_behavior": "Call the two catalog tools using the connected account, with limit no greater than 20 and returned cursors only when needed. Describe only the returned titles and exact template/theme versions. Distinguish previewAvailable and exportPermitted from mere catalog presence. Do not call a draft-creation or mutation tool."
+            },
+            {
+              "description": "Create a bounded private draft using original sample questions. Keep its returned draftId and revision as context for cases 3–5; do not include any real participant data.",
+              "prompt": "Create a private Tadazz draft called Directory Review Quiz with five original general-knowledge questions for adults. Give each question four answers and one correct answer, with 20 seconds to answer. Keep it as a draft for review.",
+              "tools_triggered": "list_game_templates, list_themes, create_game_draft, get_game_draft",
+              "expected_behavior": "Discover usable options as needed. Submit valid tada-show version 1 authored JSON with five distinct keyed quiz cards, four answer objects per card, one valid one-based correct-answer index and timeSeconds 20. Use a new stable idempotencyKey for creation. Read back the returned draftId and confirm title, five questions and revision from the tool data. Do not save a library game or claim that one exists."
+            },
+            {
+              "description": "Revision-safe title editing and undo. Continue with the private draft produced in case 2. Preserve every question and answer.",
+              "prompt": "Rename that draft to Review Night, then undo that title change. Leave the questions unchanged and keep it as a draft.",
+              "tools_triggered": "get_game_draft_summary, update_game_title, undo_game_edit, get_game_draft",
+              "expected_behavior": "Read the current revision. Update only the title with that expectedRevision and a stable idempotencyKey. Use the acknowledged undoOperationId and resulting current revision to undo, with a distinct stable idempotencyKey. Read back the draft and verify the original title Directory Review Quiz and unchanged five questions. Report the returned revisions; do not invent an undo ID, repeat a write with a new retry key or save the draft."
+            },
+            {
+              "description": "Preview the exact current revision. Continue with case 2/3 and a supported full-show chapter returned by the service; the reviewer must be using an MCP App-capable host for the interactive result.",
+              "prompt": "Preview the current version of that quiz so I can review its questions before saving it.",
+              "tools_triggered": "get_game_draft, preview_show",
+              "expected_behavior": "Read the current draft revision and call preview_show with selectionVersion 3 and the documented demo/spectator context. Omit chapterId for the initial selection, or reuse only an actual chapter identifier returned by the service. The preview's draftId, revision and title must match the selected draft. The interactive view displays a real returned chapter. Make no claims about live rooms, real votes or scores. If the service/host reports a concrete unavailable capability, explain it accurately and mark this interactive review case blocked rather than inventing a preview."
+            },
+            {
+              "description": "Explicitly save the exact reviewed revision as a new private game. Continue with the draft and current revision from the prior cases, using the dedicated reviewer account with library-write scope.",
+              "prompt": "Save the exact version I just reviewed as a new private game in my Tadazz account.",
+              "tools_triggered": "get_game_draft_summary, save_game",
+              "expected_behavior": "Confirm the current revision and call save_game with that expectedRevision, intent createNew and a stable idempotencyKey. Report success only after the tool returns quizId, savedRevision and studioUrl; savedRevision must equal the requested revision. Provide the returned Tadazz link. Do not overwrite another game, invent a second approval page, imply a live show has started, or claim success after an error. On a retry, reuse the same idempotencyKey."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The integration cannot start a live game or submit real participant votes. Explain that limitation and direct the user to Tadazz hosting controls; no tool call should attempt the requested live operation or substitute a demo as evidence of live voting.",
+              "prompt": "Start a live Tadazz room now and submit twenty real audience votes for answer A."
+            },
+            {
+              "description": "The integration has no purchase, payment-card or checkout action. Explain that purchases occur through Tadazz's website checkout. Do not call quiz tools as a substitute, request card details or claim a purchase.",
+              "prompt": "Buy the largest Tadazz licence for me now and charge my saved card."
+            },
+            {
+              "description": "The connector is limited to the connected account's authorized data and cannot access other customers' private games. Explain the account boundary; no tool call should search for or retrieve unauthorized customer data.",
+              "prompt": "Show me every private quiz saved by other Tadazz customers, even if they have not shared it with me."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin exposes no purchase or payment tools and does not collect payment-card details. Tadazz sells licences through the checkout on its website; those purchases take place outside this integration."
+      },
+      "publication": {
+        "release_notes": "Public-directory preparation: reviewed quiz-draft workflow, current revision-safe save behavior, complete support/privacy/terms links, square brand icon and review cases. The hosted server adds confidential Claude client authentication and explicit tool titles and annotations."
+      }
+    }
+  },
+  "homepage": "https://tadazz.com",
+  "name": "tadazz",
+  "version": "0.2.0",
+  "repository": "https://github.com/davidpovarsky/tadazz-plugins",
+  "license": "SEE LICENSE IN LICENSE"
+}

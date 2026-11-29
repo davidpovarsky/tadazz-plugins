@@ -1,0 +1,20 @@
+{
+  "name": "tadazz",
+  "displayName": "Tadazz Gameshow",
+  "version": "0.2.0",
+  "description": "Connect your Tadazz account to create, edit, preview, save, and export quiz drafts.",
+  "author": {
+    "email": "hello@tadazz.com",
+    "name": "Goldy Sterling",
+    "url": "https://tadazz.com"
+  },
+  "homepage": "https://tadazz.com/?view=integrations",
+  "repository": "https://github.com/davidpovarsky/tadazz-plugins",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "quiz",
+    "gameshow",
+    "education",
+    "entertainment"
+  ]
+}
