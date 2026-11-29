@@ -63,7 +63,7 @@
               "description": "Explicitly save the exact reviewed revision as a new private game. Continue with the draft and current revision from the prior cases, using the dedicated reviewer account with library-write scope.",
               "prompt": "Save the exact version I just reviewed as a new private game in my Tadazz account.",
               "tools_triggered": "get_game_draft_summary, save_game",
-              "expected_behavior": "Confirm the current revision and call save_game with that expectedRevision, intent createNew and a stable idempotencyKey. Report success only after the tool returns quizId, savedRevision and studioUrl; savedRevision must equal the requested revision. Provide the returned Tadazz link. Do not overwrite another game, invent a second approval page, imply a live show has started, or claim success after an error. On a retry, reuse the same idempotencyKey."
+              "expected_behavior": "Confirm the current revision and call save_game with that expectedRevision, intent createNew and a stable idempotencyKey. Report success only after the tool returns quizId, savedRevision and studioUrl; revision must equal the requested draft revision. Treat savedRevision as the independent native library game version (normally 1 for a new game), which can differ from the draft revision. Provide the returned Tadazz link. Do not overwrite another game, invent a second approval page, imply a live show has started, or claim success after an error. On a retry, reuse the same idempotencyKey."
             }
           ],
           "negative": [
