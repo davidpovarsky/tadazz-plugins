@@ -1,0 +1,29 @@
+tadazz-plugins @ 549f7adf9d861533c91bf8fd839ec6d3ab236541
+claude/
+  tadazz/
+    .claude-plugin/
+      plugin.json
+    assets/
+      tadazz-directory-icon.png
+    skills/
+      tadazz-quiz-workflow/
+        SKILL.md
+    .mcp.json
+    LICENSE
+    README.md
+openai/
+  tadazz/
+    .codex-plugin/
+      plugin.json
+    assets/
+      tadazz-directory-icon.png
+    skills/
+      tadazz-quiz-workflow/
+        SKILL.md
+    .mcp.json
+    LICENSE
+    mcp.json
+    plugin.json
+    README.md
+LICENSE
+README.md

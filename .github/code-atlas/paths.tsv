@@ -1,0 +1,17 @@
+path	category	comparison	object	mode	bytes
+LICENSE	אחר	אין מקור להשוואה	fa0cfd88a4236d81f60fb20badadb99bd0626066	100644	3806
+README.md	תיעוד וראיות	אין מקור להשוואה	3fbd14aae62eca54a6f41c4bb621b2002cb5a12b	100644	737
+claude/tadazz/.claude-plugin/plugin.json	בנייה וכלים	אין מקור להשוואה	f1570e3cf35531413de0c2a662a1adfe0e26d474	100644	546
+claude/tadazz/.mcp.json	בנייה וכלים	אין מקור להשוואה	7df403deefc80dd0a1eaf38f32250e6f9ac15cde	100644	108
+claude/tadazz/LICENSE	אחר	אין מקור להשוואה	fa0cfd88a4236d81f60fb20badadb99bd0626066	100644	3806
+claude/tadazz/README.md	תיעוד וראיות	אין מקור להשוואה	46c5faa68929ef32187640efdb8f8d30c60dcfbd	100644	2707
+claude/tadazz/assets/tadazz-directory-icon.png	משאבים ותרגום	אין מקור להשוואה	5394c9ebbef8c6efd0c87fdb50cbef491d4e62e2	100644	1000786
+claude/tadazz/skills/tadazz-quiz-workflow/SKILL.md	תיעוד וראיות	אין מקור להשוואה	140f18b1ffc8b5bf7aade656a97ce74a493829ca	100644	3154
+openai/tadazz/.codex-plugin/plugin.json	בנייה וכלים	אין מקור להשוואה	33f352067e9faa478c394f10659b7e1a7df155ea	100644	1772
+openai/tadazz/.mcp.json	בנייה וכלים	אין מקור להשוואה	811efd8c6843d89e8b3ad2c42914fc7caf7f475f	100644	916
+openai/tadazz/LICENSE	אחר	אין מקור להשוואה	fa0cfd88a4236d81f60fb20badadb99bd0626066	100644	3806
+openai/tadazz/README.md	תיעוד וראיות	אין מקור להשוואה	46c5faa68929ef32187640efdb8f8d30c60dcfbd	100644	2707
+openai/tadazz/assets/tadazz-directory-icon.png	משאבים ותרגום	אין מקור להשוואה	5394c9ebbef8c6efd0c87fdb50cbef491d4e62e2	100644	1000786
+openai/tadazz/mcp.json	בנייה וכלים	אין מקור להשוואה	5bcf63efdbfd735733ba81e9e33cfe4e28888cce	100644	988
+openai/tadazz/plugin.json	בנייה וכלים	אין מקור להשוואה	977faee8bec131262c37d4bd49f3c26c7a2be2e4	100644	9397
+openai/tadazz/skills/tadazz-quiz-workflow/SKILL.md	תיעוד וראיות	אין מקור להשוואה	140f18b1ffc8b5bf7aade656a97ce74a493829ca	100644	3154
